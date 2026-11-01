@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kameel's Portfolio Console | Software Developer</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter for UI, JetBrains Mono for Terminal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidianBg: '#080b11',
+            chassisSlate: '#121824',
+            terminalBg: '#05080e',
+            cyanGlow: '#00f0ff',
+            emeraldGlow: '#10b981',
+            amberCaret: '#f59e0b',
+            orangeBase: '#EC6426',
+            orangeSub: '#AD4017',
+            amberBase: '#F8A91F',
+            amberSub: '#BC7512',
+            creamBase: '#FDE3CF',
+            creamSub: '#CAA58A',
+            forestBase: '#2E573A',
+            forestSub: '#193A23',
+            leafBase: '#72AC43',
+            leafSub: '#487A26',
+            pinkHighlight: '#E4A5CA',
+            pinkSub: '#B76F9B',
+            brownBase: '#66271B',
+            brownSub: '#40150E',
+            darkText: '#18110e',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Courier New', 'monospace'],
+          },
+          animation: {
+            'caret': 'blink 1s infinite',
+          },
+          keyframes: {
+            blink: {
+              '0%, 100%': { opacity: '1' },
+              '50%': { opacity: '0' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Global Obsidian Theme with Ambient Radial Glows */
+    body {
+      background-color: #080b11;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(16, 185, 129, 0.08) 0%, transparent 40%);
+      color: #E2E8F0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Hardware Console Perspective Frame */
+    .console-skew-wrapper {
+      transform: rotate(-3.2deg) skewX(4.8deg);
+      transform-origin: center center;
+      transition: transform 0.5s ease;
+    }
+
+    /* Metallic Dark Titanium Chassis Texture */
+    .titanium-case {
+      background: linear-gradient(145deg, #1e2638 0%, #121824 45%, #0a0e17 100%);
+      box-shadow: 
+        0 30px 60px -12px rgba(0,0,0,0.95),
+        0 18px 36px -18px rgba(0,0,0,0.9),
+        0 0 40px rgba(0, 240, 255, 0.05),
+        inset 0 1px 2px rgba(255,255,255,0.18),
+        inset 0 -3px 8px rgba(0,0,0,0.85);
+    }
+
+    .titanium-lid {
+      background: linear-gradient(180deg, #182030 0%, #0d121c 100%);
+      box-shadow: 
+        inset 0 1px 1px rgba(255,255,255,0.12),
+        inset 0 -2px 6px rgba(0,0,0,0.8);
+    }
+
+    /* Recessed Mechanical Switch Socket Wells */
+    .switch-well {
+      background: #060911;
+      box-shadow: 
+        inset 0 4px 8px rgba(0,0,0,0.95),
+        inset 0 1px 3px rgba(0,0,0,0.85),
+        0 1px 1px rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    /* Mechanical Switch (+) Stem SVG Overlay */
+    .switch-stem {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    /* Keycap 3D Bevel & Layering System */
+    .keycap-container {
+      position: absolute;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .keycap-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      transform: translateY(-0.8%);
+      transition: transform 400ms cubic-bezier(.22, 1.5, .4, 1), box-shadow 400ms ease, background-color 200ms ease;
+      box-shadow: 
+        0 8px 12px -2px rgba(0,0,0,0.7),
+        inset 0 2px 3px rgba(255,255,255,0.4),
+        inset 0 -3px 6px rgba(0,0,0,0.35);
+      will-change: transform;
+    }
+
+    /* Hover Elevation: Lifts Cap Face */
+    .keycap-container:hover .keycap-face,
+    .keycap-container:focus-visible .keycap-face {
+      transform: translateY(-2.7%);
+      box-shadow: 
+        0 16px 20px -4px rgba(0,0,0,0.8),
+        0 6px 8px -2px rgba(0,0,0,0.6),
+        inset 0 2px 4px rgba(255,255,255,0.5),
+        inset 0 -3px 6px rgba(0,0,0,0.25);
+    }
+
+    /* Active Press Snap */
+    .keycap-container:active .keycap-face,
+    .keycap-container.is-pressed .keycap-face {
+      transform: translateY(0.1%) !important;
+      transition: transform 80ms ease-out;
+      box-shadow: 
+        0 2px 4px rgba(0,0,0,0.9),
+        inset 0 1px 2px rgba(0,0,0,0.7);
+    }
+
+    /* Sidewall 3D Depth Shadow */
+    .keycap-sidewall {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      transform: translateY(4px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.85);
+      pointer-events: none;
+    }
+
+    /* Dynamic Key Pop Animation for Idle Wave */
+    @keyframes keyPopAnim {
+      0% { transform: translateY(-0.8%); }
+      20% { transform: translateY(-3.8%); }
+      45% { transform: translateY(-0.2%); }
+      70% { transform: translateY(-1.3%); }
+      100% { transform: translateY(-0.8%); }
+    }
+
+    .animate-pop .keycap-face {
+      animation: keyPopAnim 1.1s cubic-bezier(.22,1.5,.4,1);
+    }
+
+    /* CRT Terminal Display Glow */
+    .terminal-screen {
+      background: #05080e;
+      box-shadow: 
+        inset 0 0 24px rgba(0,0,0,0.98),
+        inset 0 2px 8px rgba(0,0,0,0.9),
+        0 0 12px rgba(0, 240, 255, 0.15);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+    }
+
+    .terminal-cyan-glow {
+      color: #00f0ff;
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.6), 0 0 24px rgba(0, 240, 255, 0.2);
+    }
+
+    /* Hex Screw Skeuomorphism */
+    .screwtight {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #334155, #0f172a);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.25), 0 2px 4px rgba(0,0,0,0.85);
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .screwtight::after {
+      content: '';
+      width: 8px;
+      height: 2px;
+      background: #080b11;
+      transform: rotate(45deg);
+      border-radius: 1px;
+    }
+
+    /* ==================== MOUSE-TRACKING ANGLE GLOW CARDS ==================== */
+    .angle-glow-card {
+      position: relative;
+      background: #0b101d;
+      border-radius: 1rem;
+      padding: 1px;
+      isolation: isolate;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .angle-glow-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .angle-glow-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      background: conic-gradient(
+        from var(--glow-angle, 0deg) at var(--glow-x, 50%) var(--glow-y, 50%),
+        transparent 0deg,
+        #00f0ff 60deg,
+        #10b981 120deg,
+        transparent 180deg
+      );
+      opacity: var(--glow-opacity, 0);
+      transition: opacity 0.3s ease;
+      z-index: -2;
+    }
+
+    .angle-glow-card::after {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      border-radius: calc(1rem - 1px);
+      background: #070a12;
+      z-index: -1;
+    }
+
+    /* ==================== INFINITE TECH MARQUEE ==================== */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Hide Scrollbar Utility */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Respect Reduced Motion Preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .console-skew-wrapper {
+        transform: none !important;
+      }
+      .keycap-face {
+        transition: none !important;
+        transform: translateY(0) !important;
+      }
+      .animate-pop .keycap-face {
+        animation: none !important;
+      }
+      .animate-marquee {
+        animation: none !important;
+      }
+      #preloader {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-200 antialiased flex flex-col justify-between selection:bg-cyanGlow selection:text-slate-950">
+
+  <!-- ==================== HIGH-TECH TERMINAL BOOT PRELOADER ==================== -->
+  <div id="preloader" class="fixed inset-0 bg-[#080b11] z-50 flex flex-col items-center justify-center p-4 font-mono text-xs sm:text-sm transition-opacity duration-500">
+    <div class="w-full max-w-md bg-slate-950 border border-slate-800 rounded-2xl p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2 text-cyanGlow font-bold">
+          <span class="w-2.5 h-2.5 rounded-full bg-cyanGlow animate-pulse"></span>
+          <span>DEV_CONSOLE // BOOT_SEQUENCE</span>
+        </div>
+        <span id="loader-percent" class="text-emeraldGlow font-bold">0%</span>
+      </div>
+
+      <!-- Log Streams -->
+      <div id="loader-logs" class="h-28 overflow-hidden text-slate-400 space-y-1.5 text-[11px] sm:text-xs">
+        <div>[0.00s] INITIALIZING SYSTEM ARCHITECTURE...</div>
+      </div>
+
+      <!-- Animated Progress Bar -->
+      <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-800">
+        <div id="loader-bar" class="bg-gradient-to-r from-cyanGlow to-emeraldGlow h-full w-0 transition-all duration-150"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== STICKY RESPONSIVE HEADER NAVBAR ==================== -->
+  <header class="sticky top-0 w-full bg-[#080b11]/85 backdrop-blur-md border-b border-slate-800/80 z-40">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Brand Logo Wordmark -->
+      <a href="#" class="text-2xl font-bold tracking-tight text-white flex items-center gap-0.5 group focus:outline-none focus:ring-2 focus:ring-emeraldGlow rounded-lg px-1 py-0.5">
+        <span>kameel</span><span class="text-emeraldGlow inline-block transition-transform group-hover:scale-125">.</span>
+      </a>
+
+      <!-- Center Nav Links -->
+      <nav class="flex items-center gap-1 sm:gap-2 bg-slate-900/90 border border-slate-800/90 px-2.5 py-1 rounded-full text-xs sm:text-sm font-medium shadow-inner">
+        <button onclick="openModal('work')" class="px-3 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-emeraldGlow">Work</button>
+        <button onclick="openModal('about')" class="px-3 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-emeraldGlow">About</button>
+        <button onclick="openModal('education')" class="px-3 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-emeraldGlow">Education</button>
+        <button onclick="openModal('services')" class="px-3 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-emeraldGlow">Services</button>
+      </nav>
+
+      <!-- Right Action & Social Profiles -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- GitHub Profile SVG -->
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="p-2 text-slate-400 hover:text-cyanGlow bg-slate-900/80 hover:bg-slate-800 rounded-full border border-slate-800 transition-all focus:outline-none focus:ring-2 focus:ring-emeraldGlow" aria-label="GitHub Profile">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+
+        <!-- LinkedIn Profile SVG -->
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="p-2 text-slate-400 hover:text-cyanGlow bg-slate-900/80 hover:bg-slate-800 rounded-full border border-slate-800 transition-all focus:outline-none focus:ring-2 focus:ring-emeraldGlow" aria-label="LinkedIn Profile">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        </a>
+
+        <!-- Let's Talk CTA button -->
+        <button onclick="scrollToContact()" class="text-xs sm:text-sm font-semibold text-slate-200 hover:text-white bg-slate-900 hover:bg-slate-800 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-slate-700/60 transition-all focus:outline-none focus:ring-2 focus:ring-emeraldGlow">
+          Let's Talk
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ==================== MAIN HERO SECTION ==================== -->
+  <main class="w-full max-w-[1320px] mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col items-center">
+    
+    <!-- Status Pill -->
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/40 border border-emerald-500/30 text-emerald-400 text-xs font-medium mb-6 shadow-lg shadow-emerald-950/20">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span>Available for work</span>
+    </div>
+
+    <!-- Title & Editable Name -->
+    <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-center tracking-tight text-white mb-3">
+      Hi, I'm <span id="kameel-name" contenteditable="true" spellcheck="false" title="Click to edit name locally" class="text-cyanGlow underline decoration-cyanGlow/40 decoration-2 underline-offset-8 outline-none focus:bg-cyanGlow/10 focus:ring-2 focus:ring-cyanGlow rounded px-1 transition-all">Kameel</span>
+    </h1>
+
+    <p class="text-slate-400 text-sm sm:text-lg md:text-xl text-center max-w-2xl font-normal mb-8 sm:mb-12 leading-relaxed">
+      A software developer crafting scalable web applications, clean architecture, and high-performance digital experiences.
+    </p>
+
+    <!-- ==================== THE PORTFOLIO CONSOLE HARDWARE ==================== -->
+    <section class="w-full max-w-[1120px] relative my-2 px-1 sm:px-4">
+      
+      <!-- Console Perspective Skew Container -->
+      <div class="console-skew-wrapper w-full aspect-[1536/1024] relative rounded-[22px] sm:rounded-[36px] titanium-case p-2 sm:p-4 border border-slate-700/40">
+        
+        <!-- Corner Hex Screws -->
+        <div class="screwtight top-3 left-4"></div>
+        <div class="screwtight top-3 right-4"></div>
+        <div class="screwtight bottom-3 left-4"></div>
+        <div class="screwtight bottom-3 right-4"></div>
+        <div class="screwtight top-[46%] left-4"></div>
+        <div class="screwtight top-[46%] right-4"></div>
+
+        <!-- ==================== TOP DISPLAY LID FRAME ==================== -->
+        <div class="w-full h-[43%] rounded-[16px] sm:rounded-[24px] titanium-lid relative p-3 border border-slate-800/80 mb-[2%] flex items-center justify-center">
+          
+          <!-- Screen Frame screws -->
+          <div class="screwtight top-2 left-2 scale-75"></div>
+          <div class="screwtight top-2 right-2 scale-75"></div>
+          <div class="screwtight bottom-2 left-2 scale-75"></div>
+          <div class="screwtight bottom-2 right-2 scale-75"></div>
+
+          <!-- Exact Coordinate Screen Container -->
+          <div class="w-[88%] h-[82%] rounded-xl terminal-screen relative overflow-hidden p-3 sm:p-5 flex flex-col justify-between font-mono" style="transform: rotate(-3deg) skewX(5deg);">
+            
+            <!-- Terminal Header Info Bar -->
+            <div class="flex items-center justify-between text-[10px] sm:text-xs text-slate-400 tracking-wider border-b border-slate-800/80 pb-1.5">
+              <span class="flex items-center gap-1.5 text-emeraldGlow font-bold">
+                <span class="w-1.5 h-1.5 rounded-full bg-emeraldGlow animate-pulse"></span>
+                <span>● KAMEEL / DEV CONSOLE / v2.4</span>
+              </span>
+              <span class="text-amberCaret font-bold tracking-widest flex items-center gap-1">
+                <span>STATUS:</span>
+                <span id="terminal-status">READY</span>
+              </span>
+            </div>
+
+            <!-- Terminal Main Display Area -->
+            <div class="my-auto py-1">
+              <div class="text-base sm:text-2xl md:text-3xl font-extrabold terminal-cyan-glow leading-tight flex items-center">
+                <span id="terminal-title">Kameel's portfolio</span>
+                <span id="terminal-caret" class="inline-block w-2 sm:w-3 h-5 sm:h-7 bg-amberCaret ml-1 animate-caret"></span>
+              </div>
+              <p id="terminal-sub" class="text-xs sm:text-sm text-slate-300 mt-1 sm:mt-2 font-medium truncate">
+                Clean code. Scalable architecture. Modern web apps.
+              </p>
+            </div>
+
+            <!-- Terminal Footer Specs -->
+            <div class="flex items-center justify-between text-[9px] sm:text-[11px] text-slate-500 border-t border-slate-800/60 pt-1">
+              <span>PORTFOLIO_OS // V2.6</span>
+              <span class="hidden sm:inline">CLICK KEYS OR PRESS MAPPED SHORTCUTS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== CENTRAL ORANGE COPPER HINGE ==================== -->
+        <div class="absolute top-[42.5%] left-1/2 -translate-x-1/2 w-[22%] h-[4%] bg-slate-950 rounded-md border border-slate-800 flex items-center justify-center overflow-hidden z-10 shadow-inner">
+          <div class="w-full h-full flex justify-between px-1">
+            <div class="w-1.5 h-full bg-orangeBase/90 border-r border-orangeSub"></div>
+            <div class="w-1.5 h-full bg-orangeBase/90 border-r border-orangeSub"></div>
+            <div class="w-1.5 h-full bg-orangeBase/90 border-r border-orangeSub"></div>
+            <div class="w-1.5 h-full bg-orangeBase/90 border-r border-orangeSub"></div>
+            <div class="w-1.5 h-full bg-orangeBase/90 border-r border-orangeSub"></div>
+            <div class="w-1.5 h-full bg-orangeBase/90 border-r border-orangeSub"></div>
+            <div class="w-1.5 h-full bg-orangeBase/90 border-r border-orangeSub"></div>
+            <div class="w-1.5 h-full bg-orangeBase/90 border-r border-orangeSub"></div>
+            <div class="w-1.5 h-full bg-orangeBase/90 border-r border-orangeSub"></div>
+            <div class="w-1.5 h-full bg-orangeBase/90 border-r border-orangeSub"></div>
+            <div class="w-1.5 h-full bg-orangeBase/90 border-r border-orangeSub"></div>
+            <div class="w-1.5 h-full bg-orangeBase/90 border-r border-orangeSub"></div>
+          </div>
+        </div>
+
+        <!-- ==================== LOWER KEYBOARD DECK ==================== -->
+        <div class="w-full h-[52%] rounded-[16px] sm:rounded-[24px] titanium-lid relative p-3 border border-slate-800/80">
+          
+          <!-- Keycap Mount Deck Container -->
+          <div id="keycaps-matrix" class="w-full h-full relative">
+
+            <!-- 1. Key 'P' -->
+            <button 
+              data-key="P" 
+              data-target="work"
+              data-title="Selected Work"
+              data-sub="Full-stack SaaS, web applications & microservices"
+              aria-label="Key P: Selected Work"
+              style="left: 19.596%; top: 12.270%; width: 10.156%; height: 32.695%;"
+              class="keycap-container group focus:outline-none"
+            >
+              <div class="switch-well w-full h-full rounded-xl relative overflow-hidden">
+                <svg class="switch-stem w-5 h-5 text-slate-800" viewBox="0 0 24 24" fill="currentColor"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"/></svg>
+              </div>
+              <div class="keycap-sidewall bg-orangeSub"></div>
+              <div class="keycap-face bg-orangeBase text-darkText text-xs sm:text-base md:text-xl font-bold">
+                <span>P</span>
+              </div>
+            </button>
+
+            <!-- 2. Key 'O' Top -->
+            <button 
+              data-key="O1" 
+              data-target="about"
+              data-title="About Me"
+              data-sub="Software developer focused on performance & architecture"
+              aria-label="Key O: About Me"
+              style="left: 32.682%; top: 10.293%; width: 10.156%; height: 32.695%;"
+              class="keycap-container group focus:outline-none"
+            >
+              <div class="switch-well w-full h-full rounded-xl relative overflow-hidden">
+                <svg class="switch-stem w-5 h-5 text-slate-800" viewBox="0 0 24 24" fill="currentColor"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"/></svg>
+              </div>
+              <div class="keycap-sidewall bg-amberSub"></div>
+              <div class="keycap-face bg-amberBase text-brownBase text-xs sm:text-base md:text-xl font-bold">
+                <span>O</span>
+              </div>
+            </button>
+
+            <!-- 3. Key 'R' -->
+            <button 
+              data-key="R" 
+              data-target="education"
+              data-title="Education & Background"
+              data-sub="Computer Science degree, bootcamps & certifications"
+              aria-label="Key R: Education"
+              style="left: 45.833%; top: 8.316%; width: 10.156%; height: 32.695%;"
+              class="keycap-container group focus:outline-none"
+            >
+              <div class="switch-well w-full h-full rounded-xl relative overflow-hidden">
+                <svg class="switch-stem w-5 h-5 text-slate-800" viewBox="0 0 24 24" fill="currentColor"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"/></svg>
+              </div>
+              <div class="keycap-sidewall bg-creamSub"></div>
+              <div class="keycap-face bg-creamBase text-brownBase text-xs sm:text-base md:text-xl font-bold">
+                <span>R</span>
+              </div>
+            </button>
+
+            <!-- 4. Key 'T' -->
+            <button 
+              data-key="T" 
+              data-target="services"
+              data-title="What I Do"
+              data-sub="Full-stack development, frontend architecture & APIs"
+              aria-label="Key T: Services"
+              style="left: 58.854%; top: 6.242%; width: 10.156%; height: 32.695%;"
+              class="keycap-container group focus:outline-none"
+            >
+              <div class="switch-well w-full h-full rounded-xl relative overflow-hidden">
+                <svg class="switch-stem w-5 h-5 text-slate-800" viewBox="0 0 24 24" fill="currentColor"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"/></svg>
+              </div>
+              <div class="keycap-sidewall bg-forestSub"></div>
+              <div class="keycap-face bg-forestBase text-creamBase text-xs sm:text-base md:text-xl font-bold">
+                <span>T</span>
+              </div>
+            </button>
+
+            <!-- 5. Key 'F' -->
+            <button 
+              data-key="F" 
+              data-target="work"
+              data-title="Explore Work"
+              data-sub="Production projects, AI tools & design systems"
+              aria-label="Key F: Explore Work"
+              style="left: 72.005%; top: 4.168%; width: 10.156%; height: 32.695%;"
+              class="keycap-container group focus:outline-none"
+            >
+              <div class="switch-well w-full h-full rounded-xl relative overflow-hidden">
+                <svg class="switch-stem w-5 h-5 text-slate-800" viewBox="0 0 24 24" fill="currentColor"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"/></svg>
+              </div>
+              <div class="keycap-sidewall bg-leafSub"></div>
+              <div class="keycap-face bg-leafBase text-darkText text-xs sm:text-base md:text-xl font-bold">
+                <span>F</span>
+              </div>
+            </button>
+
+            <!-- 6. Key 'O' Lower 1 -->
+            <button 
+              data-key="O2" 
+              data-target="about"
+              data-title="A Little About Me"
+              data-sub="Passionate about clean code & developer tools"
+              aria-label="Key O: A Little About Me"
+              style="left: 19.922%; top: 52.191%; width: 6.380%; height: 28.547%;"
+              class="keycap-container group focus:outline-none"
+            >
+              <div class="switch-well w-full h-full rounded-xl relative overflow-hidden">
+                <svg class="switch-stem w-4 h-4 text-slate-800" viewBox="0 0 24 24" fill="currentColor"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"/></svg>
+              </div>
+              <div class="keycap-sidewall bg-pinkSub"></div>
+              <div class="keycap-face bg-pinkHighlight text-darkText text-xs sm:text-sm md:text-lg font-bold">
+                <span>O</span>
+              </div>
+            </button>
+
+            <!-- 7. Key 'L' -->
+            <button 
+              data-key="L" 
+              data-target="education"
+              data-title="Certifications & Learning"
+              data-sub="AWS Certified Practitioner, Meta Front-End & CS Core"
+              aria-label="Key L: Certifications"
+              style="left: 27.995%; top: 50.508%; width: 6.380%; height: 28.547%;"
+              class="keycap-container group focus:outline-none"
+            >
+              <div class="switch-well w-full h-full rounded-xl relative overflow-hidden">
+                <svg class="switch-stem w-4 h-4 text-slate-800" viewBox="0 0 24 24" fill="currentColor"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"/></svg>
+              </div>
+              <div class="keycap-sidewall bg-brownSub"></div>
+              <div class="keycap-face bg-brownBase text-creamBase text-xs sm:text-sm md:text-lg font-bold">
+                <span>L</span>
+              </div>
+            </button>
+
+            <!-- 8. Key 'I' -->
+            <button 
+              data-key="I" 
+              data-target="services"
+              data-title="My Approach"
+              data-sub="Scalable architecture, API design & fast UIs"
+              aria-label="Key I: My Approach"
+              style="left: 36.003%; top: 48.922%; width: 6.380%; height: 28.547%;"
+              class="keycap-container group focus:outline-none"
+            >
+              <div class="switch-well w-full h-full rounded-xl relative overflow-hidden">
+                <svg class="switch-stem w-4 h-4 text-slate-800" viewBox="0 0 24 24" fill="currentColor"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"/></svg>
+              </div>
+              <div class="keycap-sidewall bg-orangeSub"></div>
+              <div class="keycap-face bg-orangeBase text-darkText text-xs sm:text-sm md:text-lg font-bold">
+                <span>I</span>
+              </div>
+            </button>
+
+            <!-- 9. Key 'O' Lower 2 -->
+            <button 
+              data-key="O3" 
+              data-target="contact"
+              data-title="Say Hello"
+              data-sub="Direct channel for developer roles & freelance projects"
+              aria-label="Key O: Say Hello"
+              style="left: 44.206%; top: 47.238%; width: 6.380%; height: 28.547%;"
+              class="keycap-container group focus:outline-none"
+            >
+              <div class="switch-well w-full h-full rounded-xl relative overflow-hidden">
+                <svg class="switch-stem w-4 h-4 text-slate-800" viewBox="0 0 24 24" fill="currentColor"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"/></svg>
+              </div>
+              <div class="keycap-sidewall bg-amberSub"></div>
+              <div class="keycap-face bg-amberBase text-brownBase text-xs sm:text-sm md:text-lg font-bold">
+                <span>O</span>
+              </div>
+            </button>
+
+            <!-- 10. Key '★' Portfolio Star Key -->
+            <button 
+              data-key="STAR" 
+              data-target="work"
+              data-title="Explore Portfolio"
+              data-sub="Browse software builds, code repositories & applications"
+              aria-label="Key Star: Portfolio"
+              style="left: 52.279%; top: 45.555%; width: 6.380%; height: 28.547%;"
+              class="keycap-container group focus:outline-none"
+            >
+              <div class="switch-well w-full h-full rounded-xl relative overflow-hidden">
+                <svg class="switch-stem w-4 h-4 text-slate-800" viewBox="0 0 24 24" fill="currentColor"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"/></svg>
+              </div>
+              <div class="keycap-sidewall bg-pinkSub"></div>
+              <div class="keycap-face bg-pinkHighlight text-darkText text-xs sm:text-sm md:text-lg font-bold">
+                <span>✦</span>
+              </div>
+            </button>
+
+            <!-- 11. Long Return / LET'S TALK Key -->
+            <button 
+              data-key="TALK" 
+              data-target="contact"
+              data-title="Let's Talk"
+              data-sub="Have a software project or engineering role? Get in touch!"
+              aria-label="Key Return: Let's Talk"
+              style="left: 61.745%; top: 43.285%; width: 24.349%; height: 30.938%;"
+              class="keycap-container group focus:outline-none"
+            >
+              <div class="switch-well w-full h-full rounded-xl relative overflow-hidden">
+                <div class="absolute inset-x-2 top-1/2 -translate-y-1/2 flex justify-around">
+                  <svg class="w-4 h-4 text-slate-800" viewBox="0 0 24 24" fill="currentColor"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"/></svg>
+                  <svg class="w-4 h-4 text-slate-800" viewBox="0 0 24 24" fill="currentColor"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"/></svg>
+                </div>
+              </div>
+              <div class="keycap-sidewall bg-slate-950"></div>
+              <div class="keycap-face bg-[#1e293b] text-white text-[10px] sm:text-xs md:text-sm font-semibold tracking-wider flex items-center justify-between px-3 sm:px-4">
+                <span class="text-base sm:text-xl font-mono text-cyanGlow">↵</span>
+                <span>LET'S TALK</span>
+              </div>
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================== NEW FEATURE: ANIMATED STAT COUNTERS BANNER ==================== -->
+    <section id="stats-banner" class="w-full max-w-[1120px] mx-auto my-12 px-2 sm:px-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-slate-950/80 border border-slate-800/80 rounded-2xl p-6 shadow-xl backdrop-blur-sm">
+        
+        <div class="text-center p-3 border-r border-slate-800/60 last:border-r-0">
+          <div class="text-3xl sm:text-4xl font-extrabold text-cyanGlow font-mono flex items-center justify-center">
+            <span class="stat-number" data-target="5" data-suffix="+">0</span>
+          </div>
+          <div class="text-xs font-medium text-slate-400 mt-1.5 uppercase tracking-wider">Years Experience</div>
+        </div>
+
+        <div class="text-center p-3 border-r border-slate-800/60 last:border-r-0">
+          <div class="text-3xl sm:text-4xl font-extrabold text-emeraldGlow font-mono flex items-center justify-center">
+            <span class="stat-number" data-target="35" data-suffix="+">0</span>
+          </div>
+          <div class="text-xs font-medium text-slate-400 mt-1.5 uppercase tracking-wider">Completed Repos</div>
+        </div>
+
+        <div class="text-center p-3 border-r border-slate-800/60 last:border-r-0">
+          <div class="text-3xl sm:text-4xl font-extrabold text-cyanGlow font-mono flex items-center justify-center">
+            <span class="stat-number" data-target="99.9" data-decimals="1" data-suffix="%">0</span>
+          </div>
+          <div class="text-xs font-medium text-slate-400 mt-1.5 uppercase tracking-wider">System Uptime</div>
+        </div>
+
+        <div class="text-center p-3">
+          <div class="text-3xl sm:text-4xl font-extrabold text-emeraldGlow font-mono flex items-center justify-center">
+            <span class="stat-number" data-target="100" data-suffix="%">0</span>
+          </div>
+          <div class="text-xs font-medium text-slate-400 mt-1.5 uppercase tracking-wider">Quality Rate</div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================== NEW FEATURE: MOUSE-TRACKING ANGLE GLOW CARDS ==================== -->
+    <section class="w-full max-w-[1120px] mx-auto my-10 px-2 sm:px-4">
+      <div class="mb-8">
+        <span class="text-xs font-mono text-cyanGlow uppercase tracking-widest flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-cyanGlow"></span>
+          <span>SYSTEM ARCHITECTURE // DOMAINS</span>
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Technical Capabilities</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        
+        <!-- Domain Card 1 -->
+        <div class="angle-glow-card group">
+          <div class="p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-cyanGlow bg-cyanGlow/10 border border-cyanGlow/20 px-2.5 py-0.5 rounded">01 // DOMAIN</span>
+              <svg class="w-5 h-5 text-cyanGlow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-cyanGlow transition-colors">Frontend Architecture & UI</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Building fast, reactive user interfaces with modern component frameworks and state management systems.</p>
+            <div class="flex flex-wrap gap-1.5 pt-2">
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">React 19</span>
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">Next.js App Router</span>
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">TypeScript</span>
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">Tailwind CSS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Domain Card 2 -->
+        <div class="angle-glow-card group">
+          <div class="p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-emeraldGlow bg-emeraldGlow/10 border border-emeraldGlow/20 px-2.5 py-0.5 rounded">02 // DOMAIN</span>
+              <svg class="w-5 h-5 text-emeraldGlow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"></path></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-emeraldGlow transition-colors">Backend APIs & Services</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Designing RESTful and GraphQL endpoints with secure middleware and lightweight payload optimization.</p>
+            <div class="flex flex-wrap gap-1.5 pt-2">
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">Node.js</span>
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">Express</span>
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">Python</span>
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">REST / GraphQL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Domain Card 3 -->
+        <div class="angle-glow-card group">
+          <div class="p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-amberCaret bg-amberCaret/10 border border-amberCaret/20 px-2.5 py-0.5 rounded">03 // DOMAIN</span>
+              <svg class="w-5 h-5 text-amberCaret" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-amberCaret transition-colors">Databases & Data Modeling</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Relational schema design, document store optimization, indexing strategies, and high-speed caching layers.</p>
+            <div class="flex flex-wrap gap-1.5 pt-2">
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">PostgreSQL</span>
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">MongoDB</span>
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">Redis</span>
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">Prisma ORM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Domain Card 4 -->
+        <div class="angle-glow-card group">
+          <div class="p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-orangeBase bg-orangeBase/10 border border-orangeBase/20 px-2.5 py-0.5 rounded">04 // DOMAIN</span>
+              <svg class="w-5 h-5 text-orangeBase" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-orangeBase transition-colors">Cloud Infrastructure & DevOps</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Containerized microservices, CI/CD automated build pipelines, serverless deployments, and monitoring.</p>
+            <div class="flex flex-wrap gap-1.5 pt-2">
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">Docker</span>
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">AWS (S3, EC2)</span>
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">GitHub Actions</span>
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">Vercel</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Domain Card 5 -->
+        <div class="angle-glow-card group">
+          <div class="p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-pinkHighlight bg-pinkHighlight/10 border border-pinkHighlight/20 px-2.5 py-0.5 rounded">05 // DOMAIN</span>
+              <svg class="w-5 h-5 text-pinkHighlight" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-pinkHighlight transition-colors">Testing & Code Quality</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Automated unit testing, integration tests, end-to-end user workflows, and accessibility compliance.</p>
+            <div class="flex flex-wrap gap-1.5 pt-2">
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">Jest / Vitest</span>
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">Playwright E2E</span>
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">ESLint / Prettier</span>
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">WCAG 2.1 AA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Domain Card 6 -->
+        <div class="angle-glow-card group">
+          <div class="p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-leafBase bg-leafBase/10 border border-leafBase/20 px-2.5 py-0.5 rounded">06 // DOMAIN</span>
+              <svg class="w-5 h-5 text-leafBase" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-leafBase transition-colors">System Design & CS Core</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Modular software architecture, algorithmic efficiency, clean code principles, and design patterns.</p>
+            <div class="flex flex-wrap gap-1.5 pt-2">
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">DSA</span>
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">OOP / Functional</span>
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">System Design</span>
+              <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">Microservices</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================== NEW FEATURE: INFINITE TECH STACK MARQUEE TICKER ==================== -->
+    <section class="w-full border-y border-slate-800/80 bg-slate-950/60 py-4 my-10 overflow-hidden relative">
+      <div class="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-[#080b11] to-transparent z-10 pointer-events-none"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-[#080b11] to-transparent z-10 pointer-events-none"></div>
+
+      <div class="animate-marquee items-center gap-6">
+        <!-- Set 1 -->
+        <div class="flex items-center gap-6">
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-cyanGlow font-bold"><span class="w-2 h-2 rounded-full bg-cyanGlow"></span>React 19</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300 font-bold"><span class="w-2 h-2 rounded-full bg-slate-400"></span>Next.js App Router</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-emeraldGlow font-bold"><span class="w-2 h-2 rounded-full bg-emeraldGlow"></span>TypeScript</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-emerald-400 font-bold"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Node.js</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-sky-400 font-bold"><span class="w-2 h-2 rounded-full bg-sky-400"></span>PostgreSQL</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-cyan-400 font-bold"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>Docker</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-amberCaret font-bold"><span class="w-2 h-2 rounded-full bg-amberCaret"></span>AWS Cloud</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-blue-400 font-bold"><span class="w-2 h-2 rounded-full bg-blue-400"></span>Python</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-cyanGlow font-bold"><span class="w-2 h-2 rounded-full bg-cyanGlow"></span>Go</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-pinkHighlight font-bold"><span class="w-2 h-2 rounded-full bg-pinkHighlight"></span>GraphQL</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-teal-400 font-bold"><span class="w-2 h-2 rounded-full bg-teal-400"></span>Tailwind CSS</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-red-400 font-bold"><span class="w-2 h-2 rounded-full bg-red-400"></span>Redis</span>
+        </div>
+
+        <!-- Duplicated Set 2 for Infinite Seamless Loop -->
+        <div class="flex items-center gap-6">
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-cyanGlow font-bold"><span class="w-2 h-2 rounded-full bg-cyanGlow"></span>React 19</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300 font-bold"><span class="w-2 h-2 rounded-full bg-slate-400"></span>Next.js App Router</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-emeraldGlow font-bold"><span class="w-2 h-2 rounded-full bg-emeraldGlow"></span>TypeScript</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-emerald-400 font-bold"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Node.js</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-sky-400 font-bold"><span class="w-2 h-2 rounded-full bg-sky-400"></span>PostgreSQL</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-cyan-400 font-bold"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>Docker</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-amberCaret font-bold"><span class="w-2 h-2 rounded-full bg-amberCaret"></span>AWS Cloud</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-blue-400 font-bold"><span class="w-2 h-2 rounded-full bg-blue-400"></span>Python</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-cyanGlow font-bold"><span class="w-2 h-2 rounded-full bg-cyanGlow"></span>Go</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-pinkHighlight font-bold"><span class="w-2 h-2 rounded-full bg-pinkHighlight"></span>GraphQL</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-teal-400 font-bold"><span class="w-2 h-2 rounded-full bg-teal-400"></span>Tailwind CSS</span>
+          <span class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-red-400 font-bold"><span class="w-2 h-2 rounded-full bg-red-400"></span>Redis</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- FOOTER CONTACT CTA -->
+    <footer id="contact-section" class="w-full max-w-[1120px] mx-auto py-16 px-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 border-t border-slate-800/80 mt-8">
+      <div>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-3">
+          Great software<br />starts with a conversation.
+        </h2>
+      </div>
+
+      <div class="max-w-md">
+        <p class="text-slate-400 text-sm sm:text-base mb-5 leading-relaxed">
+          Have a software project in mind, an API to build, or want to discuss technical opportunities?
+        </p>
+        
+        <div class="flex flex-col gap-4">
+          <!-- Email Link -->
+          <div>
+            <a href="mailto:hello@kameel.example" onclick="copyEmail(event)" class="text-lg sm:text-2xl font-bold text-cyanGlow hover:underline underline-offset-4 inline-flex items-center gap-2 group">
+              <span>hello@kameel.example</span>
+              <span class="text-base transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+            </a>
+          </div>
+
+          <!-- Social Links -->
+          <div class="flex items-center gap-3 pt-1">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-mono text-slate-300 hover:text-cyanGlow transition-all">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>GitHub</span>
+            </a>
+
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-mono text-slate-300 hover:text-cyanGlow transition-all">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+
+  <!-- ==================== MODAL OVERLAY DIALOGS ==================== -->
+  <div id="modal-backdrop" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-hidden="true">
+    
+    <div id="modal-container" class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-3xl max-h-[85vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative transform scale-95 transition-transform duration-300">
+      
+      <!-- Close Button -->
+      <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white p-2 rounded-full bg-slate-800/80 hover:bg-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-emeraldGlow" aria-label="Close dialog">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+
+      <!-- Dynamic Content Injection Area -->
+      <div id="modal-body"></div>
+
+    </div>
+  </div>
+
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-slate-800 text-white border border-slate-700 px-4 py-3 rounded-xl shadow-2xl z-50 transform translate-y-12 opacity-0 transition-all duration-300 flex items-center gap-3 pointer-events-none">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-text" class="text-sm font-medium">Notification message</span>
+  </div>
+
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // State Variables
+    let typingTimer = null;
+    let restoreDelayTimer = null;
+    let idleWaveInterval = null;
+    let isUserInteracting = false;
+    let currentModalTarget = null;
+    let lastFocusedElement = null;
+    let activeProjectFilter = 'all';
+
+    // Simulated Boot Preloader Sequence
+    function runPreloader() {
+      const loader = document.getElementById('preloader');
+      const percentEl = document.getElementById('loader-percent');
+      const barEl = document.getElementById('loader-bar');
+      const logsEl = document.getElementById('loader-logs');
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (loader) loader.style.display = 'none';
+        return;
+      }
+
+      const logs = [
+        '[0.15s] LOADING FRONTEND & BACKEND MODULES...',
+        '[0.35s] CONNECTING TO API & DATABASE ENGINE...',
+        '[0.55s] MOUNTING HARDWARE KEYCAP CONSOLE...',
+        '[0.80s] INITIALIZING CRT TERMINAL DISPLAY...',
+        '[1.00s] SYSTEM READY // PORTFOLIO INITIALIZED'
+      ];
+
+      let currentPercent = 0;
+      let logIndex = 0;
+
+      const interval = setInterval(() => {
+        currentPercent += Math.floor(Math.random() * 8) + 4;
+        if (currentPercent > 100) currentPercent = 100;
+
+        percentEl.textContent = `${currentPercent}%`;
+        barEl.style.width = `${currentPercent}%`;
+
+        if (currentPercent > (logIndex + 1) * 20 && logIndex < logs.length) {
+          const logDiv = document.createElement('div');
+          logDiv.textContent = logs[logIndex];
+          logsEl.appendChild(logDiv);
+          logsEl.scrollTop = logsEl.scrollHeight;
+          logIndex++;
+        }
+
+        if (currentPercent === 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            loader.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => loader.style.display = 'none', 500);
+          }, 400);
+        }
+      }, 50);
+    }
+
+    runPreloader();
+
+    // Mouse-Tracking Angle Glow Cards Dynamic Calculation
+    function initAngleGlowCards() {
+      const cards = document.querySelectorAll('.angle-glow-card');
+      cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const angle = Math.atan2(y - centerY, x - centerX) * (180 / Math.PI) + 90;
+          
+          card.style.setProperty('--glow-angle', `${angle}deg`);
+          card.style.setProperty('--glow-x', `${(x / rect.width) * 100}%`);
+          card.style.setProperty('--glow-y', `${(y / rect.height) * 100}%`);
+          card.style.setProperty('--glow-opacity', '1');
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.setProperty('--glow-opacity', '0');
+        });
+      });
+    }
+
+    // Animated Stat Counters Observer
+    function initStatCounters() {
+      const statEls = document.querySelectorAll('.stat-number');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const target = parseFloat(el.getAttribute('data-target'));
+            const decimals = parseInt(el.getAttribute('data-decimals') || '0');
+            const suffix = el.getAttribute('data-suffix') || '';
+            const duration = 1800; // ms
+            const startTime = performance.now();
+
+            function updateCount(now) {
+              const elapsed = now - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+              const easeProgress = 1 - Math.pow(1 - progress, 3);
+              const currentVal = easeProgress * target;
+              
+              el.textContent = currentVal.toFixed(decimals) + suffix;
+
+              if (progress < 1) {
+                requestAnimationFrame(updateCount);
+              } else {
+                el.textContent = target.toFixed(decimals) + suffix;
+              }
+            }
+
+            requestAnimationFrame(updateCount);
+            observer.unobserve(el);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      statEls.forEach(el => observer.observe(el));
+    }
+
+    // Interactive Showcase Projects Dataset
+    const projectsData = [
+      {
+        id: 'nova',
+        title: 'Nova Analytics SaaS',
+        category: 'AI Tools',
+        catKey: 'ai',
+        year: '2026',
+        desc: 'Real-time telemetry and predictive AI dashboard with GPU-accelerated canvas data visualization.',
+        tags: ['React', 'Next.js', 'Tailwind', 'PyTorch'],
+        url: 'https://example.com/nova-analytics',
+        gradient: 'from-blue-600/30 via-indigo-900/40 to-slate-950',
+        visualSvg: `
+          <svg class="w-full h-full opacity-60 text-cyanGlow group-hover:scale-105 transition-transform duration-500" viewBox="0 0 200 110" fill="none">
+            <path d="M10 90 Q 50 20, 90 60 T 170 20" stroke="currentColor" stroke-width="3" fill="none"/>
+            <circle cx="90" cy="60" r="4" fill="#00f0ff" />
+            <circle cx="170" cy="20" r="4" fill="#10b981" />
+            <rect x="20" y="20" width="35" height="25" rx="4" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1"/>
+            <rect x="120" y="55" width="45" height="30" rx="4" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        `
+      },
+      {
+        id: 'lumiere',
+        title: 'Lumière Atelier E-Commerce',
+        category: 'E-Commerce',
+        catKey: 'ecommerce',
+        year: '2025',
+        desc: 'High-fashion luxury e-commerce experience with WebGL 3D garment showcase and instant checkout.',
+        tags: ['Three.js', 'WebGL', 'Shopify API', 'Tailwind'],
+        url: 'https://example.com/lumiere-atelier',
+        gradient: 'from-amber-600/30 via-stone-900/40 to-slate-950',
+        visualSvg: `
+          <svg class="w-full h-full opacity-60 text-amber-300 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 200 110" fill="none">
+            <polygon points="100,15 140,40 140,80 100,105 60,80 60,40" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.08"/>
+            <line x1="100" y1="15" x2="100" y2="105" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="60" y1="40" x2="140" y2="80" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="140" y1="40" x2="60" y2="80" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        `
+      },
+      {
+        id: 'pulse',
+        title: 'Pulse AI Creative Studio',
+        category: 'AI Tools',
+        catKey: 'ai',
+        year: '2026',
+        desc: 'Audio-visual generative workspace with node-based procedural web synthesis and live export.',
+        tags: ['TypeScript', 'Web Audio API', 'Canvas', 'Python'],
+        url: 'https://example.com/pulse-ai',
+        gradient: 'from-pink-600/30 via-purple-900/40 to-slate-950',
+        visualSvg: `
+          <svg class="w-full h-full opacity-60 text-pinkHighlight group-hover:scale-105 transition-transform duration-500" viewBox="0 0 200 110" fill="none">
+            <circle cx="100" cy="55" r="35" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="100" cy="55" r="20" stroke="currentColor" stroke-width="2"/>
+            <circle cx="100" cy="55" r="6" fill="currentColor"/>
+            <path d="M30 55 L60 55 M140 55 L170 55 M100 15 L100 35 M100 75 L100 95" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        `
+      },
+      {
+        id: 'aether',
+        title: 'Aether Design System',
+        category: 'Design Systems',
+        catKey: 'design',
+        year: '2025',
+        desc: 'Accessible, component-driven design system with skeuomorphic hardware design tokens.',
+        tags: ['Design System', 'Tailwind CSS', 'Accessibility', 'Figma'],
+        url: 'https://example.com/aether-design',
+        gradient: 'from-emerald-600/30 via-teal-900/40 to-slate-950',
+        visualSvg: `
+          <svg class="w-full h-full opacity-60 text-emeraldGlow group-hover:scale-105 transition-transform duration-500" viewBox="0 0 200 110" fill="none">
+            <rect x="25" y="20" width="40" height="30" rx="6" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.1"/>
+            <rect x="80" y="20" width="95" height="30" rx="6" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.1"/>
+            <rect x="25" y="60" width="95" height="30" rx="6" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.1"/>
+            <rect x="135" y="60" width="40" height="30" rx="6" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.1"/>
+          </svg>
+        `
+      },
+      {
+        id: 'hyperion',
+        title: 'Hyperion Audio Workstation',
+        category: 'Web Apps',
+        catKey: 'webapps',
+        year: '2026',
+        desc: 'Browser-based 16-track DAW with real-time WebAssembly DSP audio effects and synth engines.',
+        tags: ['WebAssembly', 'Go', 'React', 'Tailwind'],
+        url: 'https://example.com/hyperion-audio',
+        gradient: 'from-orange-600/30 via-red-900/40 to-slate-950',
+        visualSvg: `
+          <svg class="w-full h-full opacity-60 text-orangeBase group-hover:scale-105 transition-transform duration-500" viewBox="0 0 200 110" fill="none">
+            <line x1="20" y1="35" x2="180" y2="35" stroke="currentColor" stroke-width="1"/>
+            <line x1="20" y1="55" x2="180" y2="55" stroke="currentColor" stroke-width="1"/>
+            <line x1="20" y1="75" x2="180" y2="75" stroke="currentColor" stroke-width="1"/>
+            <rect x="40" y="25" width="12" height="20" rx="3" fill="currentColor"/>
+            <rect x="90" y="45" width="12" height="20" rx="3" fill="currentColor"/>
+            <rect x="140" y="65" width="12" height="20" rx="3" fill="currentColor"/>
+          </svg>
+        `
+      },
+      {
+        id: 'apex',
+        title: 'Apex Mobility Web App',
+        category: 'Web Apps',
+        catKey: 'webapps',
+        year: '2025',
+        desc: 'Urban transit telemetry map platform with live vehicle tracking, routing, and analytics.',
+        tags: ['Mapbox GL', 'WebSockets', 'Vue.js', 'Tailwind'],
+        url: 'https://example.com/apex-mobility',
+        gradient: 'from-cyan-600/30 via-sky-900/40 to-slate-950',
+        visualSvg: `
+          <svg class="w-full h-full opacity-60 text-cyanGlow group-hover:scale-105 transition-transform duration-500" viewBox="0 0 200 110" fill="none">
+            <path d="M20 80 C 60 20, 120 100, 180 30" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
+            <circle cx="65" cy="48" r="8" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2"/>
+            <circle cx="65" cy="48" r="3" fill="currentColor"/>
+            <circle cx="150" cy="62" r="8" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2"/>
+            <circle cx="150" cy="62" r="3" fill="currentColor"/>
+          </svg>
+        `
+      }
+    ];
+
+    // Load saved name from LocalStorage
+    const nameEl = document.getElementById('kameel-name');
+    const savedName = localStorage.getItem('kameel_portfolio_name');
+    if (savedName) {
+      nameEl.textContent = savedName;
+    }
+
+    // Save Name On Blur & Enter
+    nameEl.addEventListener('blur', () => {
+      const newName = nameEl.textContent.trim() || 'Kameel';
+      nameEl.textContent = newName;
+      localStorage.setItem('kameel_portfolio_name', newName);
+      updateDefaultScreenText();
+    });
+
+    nameEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        nameEl.blur();
+      }
+    });
+
+    function getDefaultTitle() {
+      const name = nameEl.textContent.trim() || 'Kameel';
+      return `${name}'s portfolio`;
+    }
+
+    // Terminal Screen Typing System
+    function typeScreenText(targetTitle, targetSub, isInstant = false) {
+      if (typingTimer) clearInterval(typingTimer);
+      if (restoreDelayTimer) clearTimeout(restoreDelayTimer);
+
+      const titleEl = document.getElementById('terminal-title');
+      const subEl = document.getElementById('terminal-sub');
+      const statusEl = document.getElementById('terminal-status');
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || isInstant) {
+        titleEl.textContent = targetTitle;
+        subEl.textContent = targetSub;
+        statusEl.textContent = 'READY';
+        return;
+      }
+
+      statusEl.textContent = 'TYPING';
+      titleEl.textContent = '';
+      subEl.textContent = targetSub;
+
+      let idx = 0;
+      restoreDelayTimer = setTimeout(() => {
+        typingTimer = setInterval(() => {
+          if (idx < targetTitle.length) {
+            titleEl.textContent += targetTitle.charAt(idx);
+            idx++;
+          } else {
+            clearInterval(typingTimer);
+            typingTimer = null;
+            statusEl.textContent = 'READY';
+          }
+        }, 110);
+      }, 350);
+    }
+
+    function updateDefaultScreenText() {
+      typeScreenText(getDefaultTitle(), "Clean code. Scalable architecture. Modern web apps.");
+    }
+
+    // Initial Load
+    window.addEventListener('load', () => {
+      updateDefaultScreenText();
+      startIdleWaveLoop();
+      initAngleGlowCards();
+      initStatCounters();
+    });
+
+    // Keycap Hover and Focus Event Binds
+    const keycaps = document.querySelectorAll('.keycap-container');
+    
+    keycaps.forEach((cap) => {
+      const title = cap.getAttribute('data-title');
+      const sub = cap.getAttribute('data-sub');
+      const target = cap.getAttribute('data-target');
+
+      const handleActive = () => {
+        isUserInteracting = true;
+        typeScreenText(title, sub);
+      };
+
+      const handleInactive = () => {
+        isUserInteracting = false;
+        if (!currentModalTarget) {
+          typeScreenText(getDefaultTitle(), "Clean code. Scalable architecture. Modern web apps.");
+        }
+      };
+
+      cap.addEventListener('mouseenter', handleActive);
+      cap.addEventListener('focus', handleActive);
+      cap.addEventListener('mouseleave', handleInactive);
+      cap.addEventListener('blur', handleInactive);
+
+      cap.addEventListener('click', () => {
+        cap.classList.add('is-pressed');
+        setTimeout(() => cap.classList.remove('is-pressed'), 120);
+        if (target === 'contact') {
+          scrollToContact();
+        } else {
+          openModal(target);
+        }
+      });
+    });
+
+    // Idle Mechanical Pop Wave Loop
+    function triggerPopWave() {
+      if (isUserInteracting || currentModalTarget || document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+
+      keycaps.forEach((cap, index) => {
+        setTimeout(() => {
+          if (!isUserInteracting && !currentModalTarget) {
+            cap.classList.add('animate-pop');
+            setTimeout(() => cap.classList.remove('animate-pop'), 1100);
+          }
+        }, index * 85);
+      });
+    }
+
+    function startIdleWaveLoop() {
+      if (idleWaveInterval) clearInterval(idleWaveInterval);
+      idleWaveInterval = setInterval(triggerPopWave, 7000);
+    }
+
+    // Project Preview Hover Console Feedback
+    function previewHover(projTitle) {
+      if (!projTitle) return;
+      typeScreenText(`LAUNCH: ${projTitle}`, "Click preview to visit live site in a new tab ↗", true);
+    }
+
+    // Smooth Scroll To Contact Footer
+    function scrollToContact() {
+      if (currentModalTarget) closeModal();
+      const el = document.getElementById('contact-section');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+        typeScreenText("DESTINATION: CONTACT", "Initiating direct channel communication...");
+      }
+    }
+
+    // Render Work / Projects Showcase Modal Body
+    function renderWorkSection(filterKey = 'all') {
+      activeProjectFilter = filterKey;
+      const filtered = filterKey === 'all' 
+        ? projectsData 
+        : projectsData.filter(p => p.catKey === filterKey);
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-4 gap-3">
+            <div>
+              <span class="text-xs font-mono text-cyanGlow uppercase tracking-widest flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyanGlow"></span>
+                <span>Portfolio // Live Showcase</span>
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Featured Projects</h2>
+            </div>
+            <span class="px-3 py-1 bg-cyanGlow/10 border border-cyanGlow/30 text-cyanGlow text-xs rounded-full font-mono self-start sm:self-auto">
+              ${filtered.length} ${filtered.length === 1 ? 'Project' : 'Projects'} Displayed
+            </span>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs font-medium no-scrollbar">
+            <button onclick="setProjectFilter('all')" class="px-3 py-1.5 rounded-lg border transition-all whitespace-nowrap focus:outline-none ${filterKey === 'all' ? 'bg-cyanGlow text-slate-950 font-bold border-cyanGlow shadow-lg shadow-cyanGlow/20' : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'}">
+              All Projects (${projectsData.length})
+            </button>
+            <button onclick="setProjectFilter('webapps')" class="px-3 py-1.5 rounded-lg border transition-all whitespace-nowrap focus:outline-none ${filterKey === 'webapps' ? 'bg-cyanGlow text-slate-950 font-bold border-cyanGlow shadow-lg shadow-cyanGlow/20' : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'}">
+              Web Apps
+            </button>
+            <button onclick="setProjectFilter('ecommerce')" class="px-3 py-1.5 rounded-lg border transition-all whitespace-nowrap focus:outline-none ${filterKey === 'ecommerce' ? 'bg-cyanGlow text-slate-950 font-bold border-cyanGlow shadow-lg shadow-cyanGlow/20' : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'}">
+              E-Commerce
+            </button>
+            <button onclick="setProjectFilter('design')" class="px-3 py-1.5 rounded-lg border transition-all whitespace-nowrap focus:outline-none ${filterKey === 'design' ? 'bg-cyanGlow text-slate-950 font-bold border-cyanGlow shadow-lg shadow-cyanGlow/20' : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'}">
+              Design Systems
+            </button>
+            <button onclick="setProjectFilter('ai')" class="px-3 py-1.5 rounded-lg border transition-all whitespace-nowrap focus:outline-none ${filterKey === 'ai' ? 'bg-cyanGlow text-slate-950 font-bold border-cyanGlow shadow-lg shadow-cyanGlow/20' : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'}">
+              AI Tools
+            </button>
+          </div>
+
+          <!-- Projects Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${filtered.map(proj => `
+              <div class="group bg-slate-950 border border-slate-800 hover:border-cyanGlow/60 rounded-xl overflow-hidden transition-all duration-300 flex flex-col justify-between hover:shadow-2xl hover:shadow-cyanGlow/10">
+                
+                <div class="bg-slate-900 px-3 py-2 border-b border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-green-500/80"></span>
+                  </div>
+                  <div class="bg-slate-950 border border-slate-800 rounded px-2.5 py-0.5 text-[10px] font-mono text-slate-400 truncate max-w-[160px] sm:max-w-[200px]">
+                    ${proj.url.replace('https://', '')}
+                  </div>
+                  <span class="text-[10px] font-mono text-cyanGlow font-bold">${proj.year}</span>
+                </div>
+
+                <a 
+                  href="${proj.url}" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  onmouseenter="previewHover('${proj.title}')"
+                  class="block relative aspect-[16/9] w-full overflow-hidden bg-gradient-to-br ${proj.gradient} p-4 flex flex-col justify-between group-hover:scale-[1.01] transition-transform"
+                >
+                  ${proj.visualSvg}
+                  <div class="absolute inset-0 bg-slate-950/75 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 z-10">
+                    <span class="px-3.5 py-2 bg-cyanGlow text-slate-950 font-extrabold text-xs rounded-lg shadow-lg flex items-center gap-1.5 transform group-hover:scale-105 transition-transform">
+                      <span>Visit Live Site</span>
+                      <span class="text-sm">↗</span>
+                    </span>
+                  </div>
+                </a>
+
+                <div class="p-4 flex flex-col justify-between flex-grow">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span class="text-[10px] font-mono font-bold tracking-wider uppercase text-emeraldGlow bg-emeraldGlow/10 border border-emeraldGlow/20 px-2 py-0.5 rounded">
+                        ${proj.category}
+                      </span>
+                    </div>
+                    <h3 class="text-base font-bold text-white group-hover:text-cyanGlow transition-colors mt-1">
+                      <a href="${proj.url}" target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-2">
+                        ${proj.title}
+                      </a>
+                    </h3>
+                    <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">
+                      ${proj.desc}
+                    </p>
+                  </div>
+
+                  <div class="pt-4 mt-3 border-t border-slate-800/80 flex items-center justify-between">
+                    <div class="flex flex-wrap gap-1">
+                      ${proj.tags.map(t => `<span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">${t}</span>`).join('')}
+                    </div>
+                    <a 
+                      href="${proj.url}" 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      class="p-1.5 rounded-lg bg-slate-900 hover:bg-cyanGlow hover:text-slate-950 text-slate-300 transition-colors shrink-0 ml-2" 
+                      title="Open Live Site in new tab"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setProjectFilter(catKey) {
+      const modalBody = document.getElementById('modal-body');
+      if (modalBody) {
+        modalBody.innerHTML = renderWorkSection(catKey);
+      }
+    }
+
+    // Modal Content Templates
+    const modalContents = {
+      about: `
+        <div class="space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div>
+              <span class="text-xs font-mono text-cyanGlow uppercase tracking-widest">About // Software Developer</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Hi, I'm Kameel</h2>
+            </div>
+            <span class="px-3 py-1 bg-cyanGlow/10 border border-cyanGlow/30 text-cyanGlow text-xs rounded-full font-mono">Software Engineer</span>
+          </div>
+
+          <div class="text-slate-300 text-sm leading-relaxed space-y-3">
+            <p>Welcome to my portfolio console. A passion for problem solving, clean architecture, and modern web applications.</p>
+            <p>I am a software developer specializing in high-performance web applications, API integrations, and tactile developer tools. I focus on turning complex technical specifications into fast, maintainable digital products.</p>
+          </div>
+
+          <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+            <h3 class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-3">Core Engineering Stack</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div class="bg-slate-900 p-2.5 rounded border border-slate-800 text-xs font-mono text-slate-300 text-center">React & Next.js</div>
+              <div class="bg-slate-900 p-2.5 rounded border border-slate-800 text-xs font-mono text-slate-300 text-center">TypeScript & Node</div>
+              <div class="bg-slate-900 p-2.5 rounded border border-slate-800 text-xs font-mono text-slate-300 text-center">PostgreSQL & Redis</div>
+              <div class="bg-slate-900 p-2.5 rounded border border-slate-800 text-xs font-mono text-slate-300 text-center">Docker & AWS</div>
+            </div>
+          </div>
+        </div>
+      `,
+      
+      // NEW FEATURE: Interactive Career & Education Timeline inside Education Modal
+      education: `
+        <div class="space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div>
+              <span class="text-xs font-mono text-emeraldGlow uppercase tracking-widest">Career & Learning // Timeline</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Education & Experience</h2>
+            </div>
+            <span class="px-3 py-1 bg-emeraldGlow/10 border border-emeraldGlow/30 text-emeraldGlow text-xs rounded-full font-mono">Timeline</span>
+          </div>
+
+          <!-- Vertical Connecting Timeline -->
+          <div class="relative pl-6 sm:pl-8 space-y-8 before:absolute before:left-2.5 sm:before:left-3.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-gradient-to-b before:from-cyanGlow before:via-emeraldGlow before:to-slate-800">
+            
+            <!-- Timeline Item 1 -->
+            <div class="relative group">
+              <span class="absolute -left-6 sm:-left-8 top-1.5 w-3.5 h-3.5 rounded-full bg-cyanGlow border-4 border-slate-900 ring-2 ring-cyanGlow/50"></span>
+              <div class="bg-slate-950 p-4 sm:p-5 rounded-xl border border-slate-800 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-mono font-bold text-cyanGlow">2025 – PRESENT</span>
+                  <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">Full-Time</span>
+                </div>
+                <h4 class="text-base font-bold text-white">Full-Stack Software Engineer @ Nova Tech Labs</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">Developing enterprise SaaS dashboards, optimizing microservice API queries, and building real-time data streaming pipelines with 40% latency reduction.</p>
+              </div>
+            </div>
+
+            <!-- Timeline Item 2 -->
+            <div class="relative group">
+              <span class="absolute -left-6 sm:-left-8 top-1.5 w-3.5 h-3.5 rounded-full bg-emeraldGlow border-4 border-slate-900 ring-2 ring-emeraldGlow/50"></span>
+              <div class="bg-slate-950 p-4 sm:p-5 rounded-xl border border-slate-800 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-mono font-bold text-emeraldGlow">2025</span>
+                  <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">Certification</span>
+                </div>
+                <h4 class="text-base font-bold text-white">Full-Stack Software Engineering Accelerator</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">Completed intensive 16-week software engineering accelerator focusing on modern web architecture, Next.js App Router, Docker containerization, and AWS serverless.</p>
+              </div>
+            </div>
+
+            <!-- Timeline Item 3 -->
+            <div class="relative group">
+              <span class="absolute -left-6 sm:-left-8 top-1.5 w-3.5 h-3.5 rounded-full bg-amberCaret border-4 border-slate-900 ring-2 ring-amberCaret/50"></span>
+              <div class="bg-slate-950 p-4 sm:p-5 rounded-xl border border-slate-800 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-mono font-bold text-amberCaret">2021 – 2025</span>
+                  <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">Degree</span>
+                </div>
+                <h4 class="text-base font-bold text-white">B.S. in Computer Science</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">University Science & Technology. Coursework included Data Structures & Algorithms, Object-Oriented Software Design, Operating Systems, and Database Systems.</p>
+              </div>
+            </div>
+
+            <!-- Timeline Item 4 -->
+            <div class="relative group">
+              <span class="absolute -left-6 sm:-left-8 top-1.5 w-3.5 h-3.5 rounded-full bg-pinkHighlight border-4 border-slate-900 ring-2 ring-pinkHighlight/50"></span>
+              <div class="bg-slate-950 p-4 sm:p-5 rounded-xl border border-slate-800 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-mono font-bold text-pinkHighlight">2024</span>
+                  <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">Industry Certs</span>
+                </div>
+                <h4 class="text-base font-bold text-white">AWS & Meta Professional Certifications</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">AWS Certified Cloud Practitioner & Meta Front-End Developer Certificate covering React state management, accessibility standards, and cloud IAM.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      `,
+
+      services: `
+        <div class="space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div>
+              <span class="text-xs font-mono text-emeraldGlow uppercase tracking-widest">Offerings // Technical Capabilities</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Services & Technical Capabilities</h2>
+            </div>
+            <span class="px-3 py-1 bg-emeraldGlow/10 border border-emeraldGlow/30 text-emeraldGlow text-xs rounded-full font-mono">6 Domains</span>
+          </div>
+
+          <p class="text-slate-400 text-sm">Full-stack software development capabilities engineered for performance, scale, and maintainable clean architecture.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded bg-cyanGlow/10 text-cyanGlow flex items-center justify-center font-mono text-xs font-bold">01</span>
+                <h3 class="text-base font-bold text-white">Frontend Architecture</h3>
+              </div>
+              <p class="text-slate-400 text-xs">React 19, Next.js, TypeScript, Tailwind CSS, Zustand state management, and WCAG accessibility.</p>
+            </div>
+
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded bg-emeraldGlow/10 text-emeraldGlow flex items-center justify-center font-mono text-xs font-bold">02</span>
+                <h3 class="text-base font-bold text-white">Backend APIs & Microservices</h3>
+              </div>
+              <p class="text-slate-400 text-xs">Node.js, Express, Python, REST & GraphQL endpoints, authentication middleware (JWT, OAuth2).</p>
+            </div>
+
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded bg-amberCaret/10 text-amberCaret flex items-center justify-center font-mono text-xs font-bold">03</span>
+                <h3 class="text-base font-bold text-white">Databases & Caching</h3>
+              </div>
+              <p class="text-slate-400 text-xs">PostgreSQL, MongoDB, Redis caching, Prisma ORM, and complex SQL query optimization.</p>
+            </div>
+
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded bg-orangeBase/10 text-orangeBase flex items-center justify-center font-mono text-xs font-bold">04</span>
+                <h3 class="text-base font-bold text-white">Cloud & DevOps</h3>
+              </div>
+              <p class="text-slate-400 text-xs">Docker containerization, AWS (S3, EC2, Lambda), GitHub Actions CI/CD pipelines, Vercel deployments.</p>
+            </div>
+          </div>
+        </div>
+      `
+    };
+
+    // Open Modal Dialog
+    function openModal(target) {
+      if (target !== 'work' && !modalContents[target]) return;
+      
+      lastFocusedElement = document.activeElement;
+      currentModalTarget = target;
+
+      const backdrop = document.getElementById('modal-backdrop');
+      const container = document.getElementById('modal-container');
+      const body = document.getElementById('modal-body');
+
+      if (target === 'work') {
+        body.innerHTML = renderWorkSection('all');
+      } else {
+        body.innerHTML = modalContents[target];
+      }
+
+      backdrop.classList.remove('pointer-events-none', 'opacity-0');
+      backdrop.classList.add('opacity-100');
+      backdrop.setAttribute('aria-hidden', 'false');
+
+      container.classList.remove('scale-95');
+      container.classList.add('scale-100');
+
+      typeScreenText(`Open: ${target.toUpperCase()}`, "Section active. Press ESC or click close.");
+
+      setTimeout(() => {
+        const focusable = container.querySelector('button, input, textarea, a');
+        if (focusable) focusable.focus();
+      }, 100);
+    }
+
+    // Close Modal Dialog
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      const container = document.getElementById('modal-container');
+
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      backdrop.classList.remove('opacity-100');
+      backdrop.setAttribute('aria-hidden', 'true');
+
+      container.classList.add('scale-95');
+      container.classList.remove('scale-100');
+
+      currentModalTarget = null;
+      updateDefaultScreenText();
+
+      if (lastFocusedElement) {
+        lastFocusedElement.focus();
+      }
+    }
+
+    // Backdrop Click Close
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('modal-backdrop')) {
+        closeModal();
+      }
+    });
+
+    // ESC Key Listener
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && currentModalTarget) {
+        closeModal();
+      }
+    });
+
+    // Helper Functions
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toast-text');
+      text.textContent = msg;
+
+      toast.classList.remove('translate-y-12', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-12', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3000);
+    }
+
+    function copyEmail(e) {
+      e.preventDefault();
+      const email = 'hello@kameel.example';
+      
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(email);
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = email;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
+      showToast("Email copied to clipboard!");
+    }
+  </script>
+</body>
+</html>
