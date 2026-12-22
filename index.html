@@ -13,6 +13,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
+  <script>
+    // Show the boot screen once per visit, and never with reduced motion or without JS
+    try {
+      if (!sessionStorage.getItem('booted') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('booting');
+      }
+    } catch (e) {}
+  </script>
+
   <style>
     /* ============ Tokens ============ */
     :root {
@@ -475,6 +484,33 @@
       .key.talk .face b { font-size: 2.8cqw; }
     }
 
+    /* ============ Boot screen ============ */
+    .boot { display: none; }
+    .booting body { overflow: hidden; }
+    .booting .boot {
+      position: fixed; inset: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+      background: var(--bg);
+      transition: opacity 300ms var(--ease);
+    }
+    .boot.done { opacity: 0; pointer-events: none; }
+    .boot-panel {
+      width: 100%; max-width: 360px;
+      font-family: var(--mono); font-size: 13px; line-height: 20px;
+    }
+    .boot-head { display: flex; justify-content: space-between; color: var(--phosphor-dim); margin-bottom: 16px; }
+    .boot-head #boot-pct { font-variant-numeric: tabular-nums; color: var(--phosphor); }
+    .boot-log { list-style: none; margin: 0 0 16px; padding: 0; min-height: 60px; color: var(--muted); }
+    .boot-log li { animation: rise 200ms var(--ease) both; }
+    .boot-log li::before { content: '› '; color: var(--phosphor-dim); }
+    .boot-log li.ok::after { content: ' ok'; color: var(--positive); }
+    .boot-bar { height: 2px; background: var(--raised); border-radius: 1px; overflow: hidden; }
+    .boot-bar i {
+      display: block; height: 100%; width: 100%; background: var(--phosphor);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 240ms var(--ease);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .console { transform: none; }
@@ -483,6 +519,14 @@
   </style>
 </head>
 <body>
+
+  <div class="boot" id="boot" role="status" aria-label="Loading">
+    <div class="boot-panel">
+      <div class="boot-head"><span>kameel / dev console</span><span id="boot-pct">0%</span></div>
+      <ul class="boot-log" id="boot-log"></ul>
+      <div class="boot-bar"><i id="boot-bar"></i></div>
+    </div>
+  </div>
 
   <header class="site-header">
     <div class="wrap">
@@ -988,7 +1032,68 @@
       catch { showToast('Copy failed, select the address instead'); }
     });
 
-    typeScreen(DEFAULT_TITLE, DEFAULT_SUB);
+    // ---------- Boot screen ----------
+    // Progress follows real events: page parsed, fonts ready, assets loaded.
+    function boot(onDone) {
+      const root = document.documentElement;
+      if (!root.classList.contains('booting')) { onDone(); return; }
+
+      const el = document.getElementById('boot');
+      const log = document.getElementById('boot-log');
+      const bar = document.getElementById('boot-bar');
+      const pct = document.getElementById('boot-pct');
+      const start = performance.now();
+      const MIN = 2200, MAX = 4500, HOLD = 450;
+      let shown = 0, closing = false, timedOut = false;
+
+      const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+      const assets = new Promise(r => document.readyState === 'complete' ? r() : window.addEventListener('load', r, { once: true }));
+
+      // Each line appears when the bar reaches `from`, and the bar can't pass `upTo` until its work is done
+      const stages = [
+        { text: 'loading page',   from: 0,  upTo: 30,  work: Promise.resolve() },
+        { text: 'loading fonts',  from: 24, upTo: 60,  work: fontsReady },
+        { text: 'loading images', from: 52, upTo: 92,  work: assets },
+        { text: 'console ready',  from: 92, upTo: 100, work: Promise.resolve() }
+      ];
+      stages.forEach(s => s.work.then(() => { s.ready = true; }));
+      setTimeout(() => { timedOut = true; }, MAX); // never hold the page hostage
+
+      // Ease the visible number forward, never faster than MIN allows
+      (function tick() {
+        let goal = 100;
+        for (const s of stages) {
+          if (shown >= s.from && !s.li) {
+            s.li = document.createElement('li');
+            s.li.textContent = s.text;
+            log.appendChild(s.li);
+          }
+          if (s.li && !s.ok && (s.ready || timedOut) && shown >= s.upTo - 6) { s.ok = true; s.li.classList.add('ok'); }
+          if (!s.ready && !timedOut) { goal = Math.min(goal, s.upTo - 4); break; }
+        }
+        const cap = Math.min(100, (performance.now() - start) / MIN * 100);
+        goal = Math.min(goal, cap);
+        shown += (goal - shown) * 0.08;
+        if (goal - shown < 0.3) shown = goal;
+        pct.textContent = Math.round(shown) + '%';
+        bar.style.transform = `scaleX(${shown / 100})`;
+        if (shown >= 100 && stages[3].ok) { close(); return; }
+        requestAnimationFrame(tick);
+      })();
+
+      function close() {
+        if (closing) return;
+        closing = true;
+        setTimeout(() => {
+          el.classList.add('done');
+          try { sessionStorage.setItem('booted', '1'); } catch (e) {}
+          setTimeout(() => { root.classList.remove('booting'); onDone(); }, 300);
+        }, HOLD);
+      }
+
+    }
+
+    boot(() => typeScreen(DEFAULT_TITLE, DEFAULT_SUB));
   </script>
 </body>
 </html>
