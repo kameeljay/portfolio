@@ -105,7 +105,7 @@
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
-    .site-header .wrap {
+    .site-header > .wrap {
       height: 64px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
@@ -124,6 +124,59 @@
     }
     .nav button:hover { background: var(--raised); color: var(--text); }
     .header-actions { display: flex; align-items: center; gap: 8px; }
+
+    /* Mobile menu */
+    .menu-btn {
+      display: none;
+      width: 36px; height: 36px; padding: 0;
+      align-items: center; justify-content: center;
+      background: var(--raised); border: 1px solid var(--line); border-radius: 8px;
+      color: var(--text); cursor: pointer;
+      transition: border-color var(--fast) var(--ease);
+    }
+    .menu-btn:hover { border-color: var(--line-strong); }
+    .menu-btn svg { width: 18px; height: 18px; overflow: visible; }
+    .menu-btn path { transform-box: fill-box; transform-origin: center; transition: transform 220ms var(--ease), opacity 160ms var(--ease); }
+    .menu-btn[aria-expanded="true"] .l1 { transform: translateY(5px) rotate(45deg); }
+    .menu-btn[aria-expanded="true"] .l2 { opacity: 0; }
+    .menu-btn[aria-expanded="true"] .l3 { transform: translateY(-5px) rotate(-45deg); }
+
+    .mobile-menu {
+      position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+      opacity: 0; transform: translateY(-6px);
+      visibility: hidden; pointer-events: none;
+      transition: opacity 200ms var(--ease), transform 200ms var(--ease), visibility 0s linear 200ms;
+    }
+    .mobile-menu.open {
+      opacity: 1; transform: none; visibility: visible; pointer-events: auto;
+      transition: opacity 200ms var(--ease), transform 200ms var(--ease), visibility 0s;
+    }
+    .mm-list { display: flex; flex-direction: column; padding: 8px 0; }
+    .mm-list button {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 52px; padding: 0 12px; margin: 0 -12px;
+      background: none; border: 0; border-radius: 10px;
+      font-size: 17px; color: var(--text); text-align: left; cursor: pointer;
+      transition: background-color var(--fast) var(--ease);
+    }
+    .mm-list button + button { box-shadow: 0 -1px 0 var(--line); }
+    .mm-list button:active { background: var(--raised); }
+    .mm-hint { font-size: 13px; color: var(--muted); }
+    .mm-foot {
+      display: flex; gap: 20px; padding: 16px 0 20px;
+      border-top: 1px solid var(--line); font-size: 14px;
+    }
+    .mm-foot a { color: var(--text-2); text-decoration: none; }
+    .mm-foot a:hover { color: var(--text); }
+    .menu-scrim {
+      position: fixed; inset: 0; z-index: 39; background: rgba(10, 9, 8, 0.5);
+      opacity: 0; pointer-events: none; transition: opacity 200ms var(--ease);
+    }
+    .menu-scrim.open { opacity: 1; pointer-events: auto; }
+    @media (min-width: 641px) { .mobile-menu, .menu-scrim { display: none; } }
     .icon-link {
       width: 36px; height: 36px;
       display: inline-flex; align-items: center; justify-content: center;
@@ -454,8 +507,9 @@
     }
     @media (max-width: 640px) {
       .wrap { padding: 0 16px; }
-      .site-header .wrap { height: auto; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
-      .nav { order: 3; width: calc(100% + 24px); margin: 0 -12px; justify-content: flex-start; }
+      .site-header > .wrap { height: 56px; }
+      .site-header > .wrap .nav, .header-actions .icon-link { display: none; }
+      .menu-btn { display: inline-flex; }
       .hero { padding: 56px 0 40px; }
       .hero h1 { font-size: 40px; }
       .hero .lede { font-size: 17px; line-height: 26px; }
@@ -547,9 +601,31 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
         </a>
         <a href="#contact" class="btn btn-primary">Let's talk</a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" aria-label="Menu">
+      <div class="wrap">
+        <nav class="mm-list" aria-label="Sections">
+          <button type="button" data-open="work"><span>Work</span><span class="mm-hint">Client sites</span></button>
+          <button type="button" data-open="about"><span>About</span><span class="mm-hint">Who I am</span></button>
+          <button type="button" data-open="education"><span>Education</span><span class="mm-hint">Timeline</span></button>
+          <button type="button" data-open="services"><span>Services</span><span class="mm-hint">What I build</span></button>
+        </nav>
+        <div class="mm-foot">
+          <a href="https://github.com/kameeljay/" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://uk.linkedin.com/in/kameeltech" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:kameel.tech@gmail.com">Email</a>
+        </div>
       </div>
     </div>
   </header>
+  <div class="menu-scrim" id="menu-scrim"></div>
 
 
   <main>
@@ -989,6 +1065,22 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
 
+    // ---------- Mobile menu ----------
+    const menu = document.getElementById('mobile-menu');
+    const menuBtn = document.getElementById('menu-btn');
+    const scrim = document.getElementById('menu-scrim');
+    function setMenu(open) {
+      menu.classList.toggle('open', open);
+      scrim.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+    scrim.addEventListener('click', () => setMenu(false));
+    menu.querySelectorAll('button, a').forEach(el => el.addEventListener('click', () => setMenu(false)));
+    document.querySelector('.header-actions .btn-primary').addEventListener('click', () => setMenu(false));
+    matchMedia('(min-width: 641px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
     // ---------- Keycaps ----------
     const keys = document.querySelectorAll('.key');
     function press(cap) {
@@ -1009,7 +1101,11 @@
     const keyMap = {};
     keys.forEach(cap => { if (cap.dataset.key && !keyMap[cap.dataset.key]) keyMap[cap.dataset.key] = cap; });
     window.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { closeSection(); return; }
+      if (e.key === 'Escape') {
+        if (menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+        else closeSection();
+        return;
+      }
       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
       const t = e.target;
       if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
