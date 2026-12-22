@@ -412,7 +412,10 @@
     .socials svg { width: 14px; height: 14px; fill: currentColor; }
 
     .site-foot { padding: 24px 0 32px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
-    .site-foot .wrap { display: flex; justify-content: space-between; gap: 16px; }
+    .site-foot .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .to-top { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); text-decoration: none; transition: color var(--fast) var(--ease); }
+    .to-top:hover { color: var(--text); }
+    .to-top svg { width: 14px; height: 14px; }
 
     /* ============ Modal ============ */
     .backdrop {
@@ -524,7 +527,6 @@
       .dialog { padding: 24px 20px; border-radius: 16px; }
       .backdrop { padding: 12px; }
       .timeline li { grid-template-columns: 1fr; gap: 4px; }
-      .site-foot .wrap { flex-direction: column; gap: 4px; }
     }
     /* Small console: the screen only has room for the title */
     @container (max-width: 560px) {
@@ -863,6 +865,7 @@
   <footer class="site-foot">
     <div class="wrap">
       <span>&copy; 2027 Kameel</span>
+      <a href="#" class="to-top">Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
     </div>
   </footer>
 
