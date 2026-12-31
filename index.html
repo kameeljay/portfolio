@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kameel's Portfolio Console | Software Developer</title>
+  <meta name="description" content="Kameel builds web apps and client sites, and studies Computer Science at the University of Kent." />
+  <meta property="og:title" content="Kameel, software developer" />
+  <meta property="og:description" content="Web apps and client sites, built by a Computer Science student at the University of Kent." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    // Show the boot screen once per visit, and never with reduced motion or without JS
+    try {
+      if (!sessionStorage.getItem('booted') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('booting');
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="boot" id="boot" role="status" aria-label="Loading">
+    <div class="boot-panel">
+      <div class="boot-head"><span>kameel / dev console</span><span id="boot-pct">0%</span></div>
+      <ul class="boot-log" id="boot-log"></ul>
+      <div class="boot-bar"><i id="boot-bar"></i></div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a href="#" class="logo" aria-label="kameel, home">kameel<span>.</span></a>
+
+      <nav class="nav" aria-label="Sections">
+        <button type="button" data-open="work">Work <span class="kbd" aria-hidden="true">P</span></button>
+        <button type="button" data-open="about">About <span class="kbd" aria-hidden="true">O</span></button>
+        <button type="button" data-open="education">Education <span class="kbd" aria-hidden="true">R</span></button>
+        <button type="button" data-open="services">Services <span class="kbd" aria-hidden="true">T</span></button>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://github.com/kameeljay/" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="GitHub profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a href="https://uk.linkedin.com/in/kameeltech" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="LinkedIn profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-primary">Let's talk</a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" aria-label="Menu">
+      <div class="wrap">
+        <nav class="mm-list" aria-label="Sections">
+          <button type="button" data-open="work"><span>Work</span><span class="mm-hint">Client sites</span></button>
+          <button type="button" data-open="about"><span>About</span><span class="mm-hint">Who I am</span></button>
+          <button type="button" data-open="education"><span>Education</span><span class="mm-hint">Timeline</span></button>
+          <button type="button" data-open="services"><span>Services</span><span class="mm-hint">What I build</span></button>
+        </nav>
+        <div class="mm-foot">
+          <a href="https://github.com/kameeljay/" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://uk.linkedin.com/in/kameeltech" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:kameel.tech@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="menu-scrim" id="menu-scrim"></div>
+
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="status">Available for work</div>
+        <h1>I'm <span class="name">Kameel</span>. I build web apps and client sites</h1>
+        <p class="lede">Computer Science student at the University of Kent, with sites live for Stacko Threads and Generis Villas</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary btn-lg" data-open="work">See my work</button>
+          <a href="#contact" class="btn btn-secondary btn-lg">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- The console -->
+    <section class="console-section" aria-label="Portfolio keyboard">
+      <div class="wrap">
+        <div class="console-stage">
+          <div class="console">
+            <div class="screw" style="top:2%;left:1.6%"></div>
+            <div class="screw" style="top:2%;right:1.6%"></div>
+            <div class="screw" style="bottom:2%;left:1.6%"></div>
+            <div class="screw" style="bottom:2%;right:1.6%"></div>
+            <div class="screw" style="top:46%;left:1.6%"></div>
+            <div class="screw" style="top:46%;right:1.6%"></div>
+
+            <div class="plate plate-top">
+              <div class="screw" style="top:4%;left:1.2%;transform:scale(.75)"></div>
+              <div class="screw" style="top:4%;right:1.2%;transform:scale(.75)"></div>
+              <div class="screw" style="bottom:4%;left:1.2%;transform:scale(.75)"></div>
+              <div class="screw" style="bottom:4%;right:1.2%;transform:scale(.75)"></div>
+
+              <div class="terminal" aria-live="polite">
+                <div class="term-bar">
+                  <span>kameel / dev console</span>
+                  <span>status: <span id="terminal-status">ready</span></span>
+                </div>
+                <div class="term-main">
+                  <div class="term-title"><span id="terminal-title">Kameel's portfolio</span><span class="caret" aria-hidden="true"></span></div>
+                  <p id="terminal-sub" class="term-sub">Hover a key to see where it goes</p>
+                </div>
+                <div class="term-foot">
+                  <span>kameeljay.com</span>
+                  <span>press a key or click a cap</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hinge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+            <div class="plate plate-bottom">
+              <div class="keys">
+                <button class="key c-orange" data-key="p" data-target="work" data-title="Selected work" data-sub="Client sites and web apps"
+                  aria-label="P: Work" style="left:19.596%;top:12.270%;width:10.156%;height:32.695%">
+                  <span class="well"></span><span class="side"></span><span class="face">P</span>
+                </button>
+                <button class="key c-amber" data-key="o" data-target="about" data-title="About me" data-sub="Developer and CS student at Kent"
+                  aria-label="O: About" style="left:32.682%;top:10.293%;width:10.156%;height:32.695%">
+                  <span class="well"></span><span class="side"></span><span class="face">O</span>
+                </button>
+                <button class="key c-cream" data-key="r" data-target="education" data-title="Education" data-sub="BSc Computer Science, University of Kent"
+                  aria-label="R: Education" style="left:45.833%;top:8.316%;width:10.156%;height:32.695%">
+                  <span class="well"></span><span class="side"></span><span class="face">R</span>
+                </button>
+                <button class="key c-forest" data-key="t" data-target="services" data-title="What I do" data-sub="Frontend, APIs and databases"
+                  aria-label="T: Services" style="left:58.854%;top:6.242%;width:10.156%;height:32.695%">
+                  <span class="well"></span><span class="side"></span><span class="face">T</span>
+                </button>
+                <button class="key c-leaf" data-key="f" data-target="work" data-title="Featured work" data-sub="Stacko Threads and Generis Villas"
+                  aria-label="F: Work" style="left:72.005%;top:4.168%;width:10.156%;height:32.695%">
+                  <span class="well"></span><span class="side"></span><span class="face">F</span>
+                </button>
+
+                <button class="key small c-pink" data-target="about" data-title="A little about me" data-sub="Clean code and developer tools"
+                  aria-label="O: About" style="left:19.922%;top:52.191%;width:6.380%;height:28.547%">
+                  <span class="well"></span><span class="side"></span><span class="face">O</span>
+                </button>
+                <button class="key small c-brown" data-key="l" data-target="education" data-title="Learning" data-sub="Coursework at the University of Kent"
+                  aria-label="L: Education" style="left:27.995%;top:50.508%;width:6.380%;height:28.547%">
+                  <span class="well"></span><span class="side"></span><span class="face">L</span>
+                </button>
+                <button class="key small c-orange" data-key="i" data-target="services" data-title="My approach" data-sub="Small, fast, maintainable"
+                  aria-label="I: Services" style="left:36.003%;top:48.922%;width:6.380%;height:28.547%">
+                  <span class="well"></span><span class="side"></span><span class="face">I</span>
+                </button>
+                <button class="key small c-amber" data-target="contact" data-title="Say hello" data-sub="Roles and freelance projects"
+                  aria-label="O: Contact" style="left:44.206%;top:47.238%;width:6.380%;height:28.547%">
+                  <span class="well"></span><span class="side"></span><span class="face">O</span>
+                </button>
+                <button class="key small c-pink" data-target="work" data-title="Explore the portfolio" data-sub="Live sites and code"
+                  aria-label="Star: Work" style="left:52.279%;top:45.555%;width:6.380%;height:28.547%">
+                  <span class="well"></span><span class="side"></span><span class="face">✦</span>
+                </button>
+                <button class="key talk c-slate" data-key="enter" data-target="contact" data-title="Let's talk" data-sub="Have a project or a role? Get in touch"
+                  aria-label="Return: Let's talk" style="left:61.745%;top:43.285%;width:24.349%;height:30.938%">
+                  <span class="well"></span><span class="side"></span><span class="face"><b aria-hidden="true">↵</b><span>LET'S TALK</span></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="console-hint">
+          Press <span class="kbd">P</span> <span class="kbd">O</span> <span class="kbd">R</span> <span class="kbd">T</span> to open a section, or <span class="kbd">↵</span> to get in touch
+        </p>
+      </div>
+    </section>
+
+
+    <!-- Facts -->
+    <section class="section">
+      <div class="wrap">
+        <div class="facts">
+          <div class="fact">
+            <div class="label">Client sites live</div>
+            <div class="value">2</div>
+          </div>
+          <div class="fact">
+            <div class="label">Studying</div>
+            <div class="value">BSc Computer Science<small>University of Kent, 2024 – present</small></div>
+          </div>
+          <div class="fact">
+            <div class="label">Shipping with</div>
+            <div class="value">HTML, CSS, JavaScript<small>Responsive sites for real businesses</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Capabilities -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Technical capabilities</h2>
+          <p>Six areas I work across</p>
+        </div>
+
+        <div class="caps">
+          <div class="cap">
+            <span class="num">01</span>
+            <div>
+              <h3>Frontend and UI</h3>
+              <p>Fast, responsive interfaces built from components, with state kept simple</p>
+              <div class="tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span></div>
+            </div>
+          </div>
+          <div class="cap">
+            <span class="num">02</span>
+            <div>
+              <h3>Backend APIs</h3>
+              <p>REST and GraphQL endpoints with authentication and small payloads</p>
+              <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Python</span><span class="tag">REST / GraphQL</span></div>
+            </div>
+          </div>
+          <div class="cap">
+            <span class="num">03</span>
+            <div>
+              <h3>Databases</h3>
+              <p>Relational schemas, document stores, indexes and caching</p>
+              <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span><span class="tag">Prisma</span></div>
+            </div>
+          </div>
+          <div class="cap">
+            <span class="num">04</span>
+            <div>
+              <h3>Cloud and deployment</h3>
+              <p>Containers, CI pipelines and hosted deployments</p>
+              <div class="tags"><span class="tag">Docker</span><span class="tag">AWS</span><span class="tag">GitHub Actions</span><span class="tag">Vercel</span></div>
+            </div>
+          </div>
+          <div class="cap">
+            <span class="num">05</span>
+            <div>
+              <h3>Testing and quality</h3>
+              <p>Unit, integration and end-to-end tests, linting and accessibility checks</p>
+              <div class="tags"><span class="tag">Jest / Vitest</span><span class="tag">Playwright</span><span class="tag">ESLint</span><span class="tag">WCAG 2.1 AA</span></div>
+            </div>
+          </div>
+          <div class="cap">
+            <span class="num">06</span>
+            <div>
+              <h3>CS fundamentals</h3>
+              <p>Data structures, algorithms, design patterns and modular architecture</p>
+              <div class="tags"><span class="tag">DSA</span><span class="tag">OOP</span><span class="tag">Functional</span><span class="tag">System design</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Stack -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Tools I use</h2>
+        </div>
+        <div class="stack">
+          <span class="tag">React</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Node.js</span>
+          <span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">AWS</span><span class="tag">Python</span>
+          <span class="tag">Go</span><span class="tag">GraphQL</span><span class="tag">Tailwind CSS</span><span class="tag">Redis</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2>Have a site to build or a role to fill?</h2>
+        <div>
+          <p>I'm open to developer roles and freelance projects. Email is the quickest way to reach me.</p>
+          <div class="email-row">
+            <a href="mailto:kameel.tech@gmail.com" class="email">kameel.tech@gmail.com</a>
+            <button type="button" class="copy-btn" id="copy-email">Copy</button>
+          </div>
+          <div class="socials">
+            <a href="https://github.com/kameeljay/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="https://uk.linkedin.com/in/kameeltech" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>&copy; 2027 Kameel</span>
+      <a href="#" class="to-top">Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+    </div>
+  </footer>
+
+
+  <!-- Dialog -->
+  <div id="backdrop" class="backdrop" aria-hidden="true">
+    <div id="dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <button type="button" class="dialog-close" id="dialog-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div id="dialog-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
